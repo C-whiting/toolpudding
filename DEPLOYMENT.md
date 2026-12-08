@@ -4,12 +4,15 @@ Nothing in this checklist authorizes a push, preview deploy, or production deplo
 
 ## Local release checks
 
+The mandatory IP gate is documented in [IP-COMPLIANCE.md](IP-COMPLIANCE.md) and repository developer instructions in [AGENTS.md](AGENTS.md). Complete and record the name, software/license, media, provenance, service, attribution, patent-concern, and commercial-use review before production approval. Flag uncertainties for manual review; automated checks are not formal legal clearance.
+
 1. Record the source revision or preserve the exact reviewed working-tree diff. Check the supplied publisher details in `src/app/publisher.js`: Chris Whiting, ToolPudding, and the three domain aliases. Inbound delivery for all three aliases is operator-confirmed. Do not add private forwarding destinations.
 2. Use Node 24 and the existing lockfile. For a fresh checkout, use `npm ci`; no dependency change is needed for this release.
 3. Run `npm run lint`, `npm test`, and `npm run build`.
 4. Run `node scripts/test-static-pages.mjs`, `node scripts/test-publish-artifacts.mjs`, `node scripts/verify-date-calculator.mjs`, `node scripts/verify-foundation.mjs`, and `node scripts/verify-seo.mjs`. Browser checks use installed Chrome and the shared Playwright runtime; see README for override variables.
 5. If rendering, bundling, or loading changes, run `node scripts/measure-performance.mjs release`. Compare `.tmp/performance/release.json` against the recorded baseline with identical profiles. Do not run other browser suites concurrently with measurement. Local lab metrics are not production Core Web Vitals.
 6. Inspect desktop/mobile screenshots, static HTML with JavaScript disabled, and the JSON-LD in the built documents. Confirm tool interfaces, guides, and contextual links remain in source HTML.
+7. Run `node scripts/test-licenses.mjs`. Inspect the exact installed notice sources and emitted-module inventory; verify `/THIRD-PARTY-NOTICES.txt` and its footer link. The production build also runs this check automatically and fails on unreviewed dependencies, helpers, versions, or notices.
 
 ## Netlify settings to review
 
@@ -32,6 +35,7 @@ Nothing in this checklist authorizes a push, preview deploy, or production deplo
 8. Validate public structured data using Schema.org Validator and Google's Rich Results Test after a preview is authorized. Descriptive WebApplication markup has no fabricated ratings/reviews; do not treat missing rich-result eligibility as an implementation error.
 9. Review About/Contact/Privacy/Terms at desktop and mobile sizes. Check all mailto targets without opening an email client or sending messages. All three addresses must be present without pending-confirmation or internal status notices. Ensure operator identity matches WebSite/WebApplication publisher schema.
 10. Do not activate analytics or ads as part of this release. Follow the separate [AdSense readiness checklist](ADSENSE-READINESS.md) only after account-specific authorization. Verify preview indexing protections in Netlify (for example, the preview noindex header); keep production canonicals on preview pages and never submit preview URLs to Search Console.
+11. Run `npm run verify:licenses -- PREVIEW_ORIGIN` after the production build. Fetch `/THIRD-PARTY-NOTICES.txt`: expect HTTP 200, text/plain, and byte-for-byte agreement with the reviewed build. Check the footer link on all nine pages and the 404. Verify **Random Choice Wheel** in navigation/cards/H1/title/schema, with `/spin-the-wheel/` and its canonical unchanged. Complete the manual IP release record before any merge/production approval.
 
 The local QA server tests our files and explicit mappings. It does not reproduce Netlify's CDN, domain settings, automatic URL normalization, or caching rules. Preview checks are required before production approval.
 

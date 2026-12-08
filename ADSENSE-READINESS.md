@@ -42,7 +42,7 @@ Start with **one manually controlled placement after the tool guide/FAQ, before 
 | Page | Keep advertising away from |
 |---|---|
 | Date Calculator | Tabs, fields, presets, results, Copy and Reset |
-| Spin the Wheel | Choice editor, jump-to-spin link, wheel, Spin, winner dialog, removal actions |
+| Random Choice Wheel | Choice editor, jump-to-spin link, wheel, Spin, winner dialog, removal actions |
 | Image Resizer | Upload target, previews, settings and Download image |
 | Name Generator | Generate, result cards, favorites, Copy and domain links |
 

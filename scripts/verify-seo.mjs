@@ -103,12 +103,16 @@ try {
     await page.getByRole('heading', { name: 'Privacy', exact: true }).waitFor()
     assert.equal(await page.locator('#route-structured-data').count(), 0)
     // Basic keyboard access: skip link reaches the main landmark; visible focus retained.
-    await page.goto(server.origin)
+    await page.goto(server.origin, { waitUntil: 'networkidle' })
     await page.keyboard.press('Tab')
     assert.equal(await page.locator('.skip-link').evaluate(el => el === document.activeElement), true)
     await page.keyboard.press('Enter')
     assert.equal(await page.locator('main').evaluate(el => el === document.activeElement), true)
     await page.screenshot({ path: `.tmp/seo/home-${width}.png`, fullPage: true })
+    await page.locator('footer').getByRole('link', { name: 'Third-Party Licenses', exact: true }).click()
+    await page.waitForURL(`${server.origin}/THIRD-PARTY-NOTICES.txt`)
+    assert.ok((await page.locator('body').innerText()).includes('Copyright (c) Meta Platforms, Inc. and affiliates.'))
+    assert.ok((await page.locator('body').innerText()).includes('rolldown 1.2.12'))
     await context.close()
     console.log(`${width}px: routes/schema, selective tool loading, SPA metadata, keyboard skip link, no overflow passed`)
   }

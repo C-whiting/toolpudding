@@ -16,7 +16,7 @@ export default function ToolGuide({ path }) {
     <p>Ranges count from the earlier date to the later date, including the earlier date and excluding the later date by default. Select Include end date to count both. Reversed inputs give the same non-negative total. Identical dates count as zero days, or one with the end date included.</p>
     <h3>Can I count weekdays between dates?</h3>
     <p>Yes. In the Business Days calculator, choose Business days between dates to count Monday through Friday. Business days exclude weekends. Holidays are not excluded. Ranges use the same end-date option as calendar days. Adding or subtracting business days skips the starting date; zero leaves it unchanged.</p>
-    <p>Planning a project? Try the <Link href="/name-generator/">project name generator</Link> for a fresh name. Choosing an activity for that date? Let <Link href="/spin-the-wheel/">Spin the Wheel</Link> pick from your options.</p>
+    <p>Planning a project? Try the <Link href="/name-generator/">project name generator</Link> for a fresh name. Choosing an activity for that date? Let <Link href="/spin-the-wheel/">Random Choice Wheel</Link> pick from your options.</p>
   </section>
 
   if (path === '/image-resizer/') return <section className="tool-guide" aria-labelledby="image-guide-title">
@@ -42,7 +42,7 @@ export default function ToolGuide({ path }) {
     <p>No account needed. Names are generated locally from curated words and combinations. Favorites are saved in this browser on this device when browser storage is available. Clearing site data removes them, so copy any names you want to keep elsewhere.</p>
     <h3>Does the generator check domain availability?</h3>
     <p>No. Website and Business suggestions offer an optional Search domain link that opens an external registrar. A suggested domain is not an availability check. Check existing names and trademarks before settling on a name.</p>
-    <p>Have a shortlist? Let <Link href="/spin-the-wheel/">Spin the Wheel</Link> pick a name to try. Preparing images for your new site? Use the <Link href="/image-resizer/">image resizer</Link> to make them fit.</p>
+    <p>Have a shortlist? Let <Link href="/spin-the-wheel/">Random Choice Wheel</Link> pick a name to try. Preparing images for your new site? Use the <Link href="/image-resizer/">image resizer</Link> to make them fit.</p>
     <p>Planning your project timeline? Use the <Link href="/date-calculator/">Date Calculator</Link> to find a date a set number of days away or count weekdays between dates.</p>
   </section>
 
@@ -52,7 +52,7 @@ export default function ToolGuide({ path }) {
     <p>Use it as a random name picker for a group, a classroom wheel for activities or turns, or a giveaway winner picker for a drawing. Every entry has an equal chance. Your list stays in your browser, with no account required.</p>
     <h2>Three steps, one decision</h2><ol><li>Replace the sample choices with your own list, one entry per line.</li><li>Press Spin. Keep the result, spin again, or remove that winning entry before the next turn.</li><li>Copy your list if you need a backup or want to use it on another device.</li></ol>
     <h3>A few lists worth trying</h3><p>For dinner, enter Pasta, Tacos, and Soup. For classroom turns, enter each participant once and remove winners as you go. For a game night, enter the games everyone is happy to play. The wheel settles a choice; it cannot settle whether soup counts as dinner.</p>
-    <h2>Spin the Wheel FAQ</h2>
+    <h2>Random Choice Wheel FAQ</h2>
     <h3>How is the winner selected?</h3><p>The tool uses your browser's cryptographic random-number generator to select an entry, then animates the wheel to it. Each nonblank line has an equal chance. Animation and sound do not change those chances.</p>
     <h3>What do duplicates change?</h3><p>With Alex, Alex, and Sam on three lines, Alex has two chances out of three and Sam has one. Use Remove duplicates if you want each distinct name to appear once; it treats upper- and lowercase versions as duplicates.</p>
     <h3>Where is my list saved?</h3><p>Your choices are saved in localStorage in this browser on this device. There is no account or server backup. Clearing site data removes the list, and blocked storage can prevent saving. Use Copy List to keep a separate copy.</p>

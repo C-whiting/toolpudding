@@ -7,6 +7,10 @@ import { publisher } from '../src/app/publisher.js'
 test('canonical registry is unique and preserves all existing tool URLs', () => {
   assert.equal(new Set(canonicalRoutes.map(page => page.path)).size, canonicalRoutes.length)
   for (const tool of toolMetadata) assert.equal(canonicalFor(tool.path), `https://toolpudding.com/${tool.id}/`)
+  const wheel = toolMetadata.find(tool => tool.id === 'spin-the-wheel')
+  assert.equal(wheel.title, 'Random Choice Wheel')
+  assert.ok(wheel.pageTitle.startsWith('Random Choice Wheel'))
+  assert.equal(wheel.path, '/spin-the-wheel/')
 })
 
 test('structured data describes only visible website and application facts', () => {
