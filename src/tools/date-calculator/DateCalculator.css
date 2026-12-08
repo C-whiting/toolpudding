@@ -22,3 +22,15 @@
 .date-copy-fallback { margin-top: 12px; }
 .date-copy-fallback textarea { min-height: 150px; resize: vertical; }
 @media (max-width: 600px) { .date-fields { grid-template-columns: 1fr; gap: 18px; } .date-tabs { gap: 4px; } .date-tabs button { font-size: 12px; padding: 9px 4px; } .date-result { padding: 22px 14px; } }
+
+.date-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.date-presets > span { font-size: 12px; color: #596d60; }
+.date-presets button { min-height: 44px; padding: 8px 12px; border: 1px solid #cfddce; border-radius: 7px; color: #2d6350; background: #fff; font-size: 13px; }
+.date-presets button[aria-pressed=true] { background: #edf4ec; border-color: #7da487; font-weight: 650; }
+.date-presets > p { flex-basis: 100%; color: #65736a; font-size: 12px; line-height: 1.6; }
+@media (max-width: 600px) { .date-calculator { padding: 18px; } .date-tabs { padding-bottom: 12px; margin-bottom: 16px; } }
+
+@media (max-width: 600px) {
+  .date-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  .date-fields label:has(input[type=date]), .date-fields label:has(select[aria-label=Operation]) { grid-column: 1 / -1; }
+}

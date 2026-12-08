@@ -1,0 +1,9 @@
+# ToolPudding developer instructions
+
+- Read `IP-COMPLIANCE.md` before implementing or releasing new features, names, dependencies, media, datasets, copied/AI-generated code, or monetization changes. Its pre-release review is mandatory; record evidence and flag uncertainties for manual review. Never represent preliminary screening as formal legal clearance.
+- Preserve the original source code's licensing. Do not add/change an original-source LICENSE or package license declaration without explicit owner approval. Third-party notices apply only to their identified components.
+- Keep `/THIRD-PARTY-NOTICES.txt` generated from exact installed license/notice files. Review emitted dependencies and virtual build helpers. Do not approve new versions/licenses by merely changing hashes in `licenses/reviewed-packages.json`; review the terms, notices, commercial-use obligations, and compatibility first. Missing/changed/unreviewed notices must fail the build.
+- Public wheel name: **Random Choice Wheel**. Preserve `/spin-the-wheel/`, its canonical, internal identifiers, random-selection semantics, and `toolpudding.wheel-choices.v1`. Preserve legacy name-generator storage too.
+- Keep processing client-side. No new dependencies, backend, paid service, advertising, analytics, DNS changes, merge, or production deployment without appropriate explicit authorization.
+- Follow `DEPLOYMENT.md`. Before a release run lint, all tests, production build (which verifies notices), static/publish-artifact checks, and relevant desktop/mobile browser checks. Verify notices, footer links, names, canonical URLs, metadata, routes, saved data, and the Netlify preview. Report incomplete checks and IP uncertainties.
+- Review/stage explicit release files. Exclude `dist/`, `.tmp/`, credentials, private contact details, and unrelated/pre-existing untracked files. Use the owner's supplied public contact alias for commit attribution. Keep changes focused.

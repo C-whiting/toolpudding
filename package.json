@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/build-pages.mjs",
+    "build": "vite build && node scripts/build-pages.mjs && node scripts/build-notices.mjs && node scripts/test-licenses.mjs",
     "lint": "eslint .",
+    "test": "node --test scripts/test-date-calculator.mjs scripts/test-foundation.mjs scripts/test-seo.mjs scripts/test-license-policy.mjs",
+    "verify:licenses": "node scripts/verify-licenses.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
