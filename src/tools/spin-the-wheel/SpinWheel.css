@@ -1,5 +1,5 @@
 .spin-page { padding-bottom: 38px; }
-.spin-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.spin-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 22px; align-items: start; }
 .wheel-toolbar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #596d60; }
 .wheel-toolbar label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
 .wheel-toolbar input { width: 17px; height: 17px; }
@@ -38,3 +38,7 @@
 .wheel-uses p { font-size: 13px; color: #65736a; line-height: 1.9; margin-top: 12px; }
 @media (max-width: 760px) { .spin-layout { grid-template-columns: 1fr; } .wheel-panel { padding: 18px; } .wheel-frame { max-width: 400px; } .wheel-hub small { font-size: 8px; } }
 @media (prefers-reduced-motion: reduce) { .wheel-disc { will-change: auto; } }
+
+.wheel-ready { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 12px; color: #2d6350; font-weight: 600; font-size: 14px; }
+#choices-hint { line-height: 1.7; font-size: 12px; }
+@media (max-width: 760px) { .choice-editor textarea { min-height: 140px; } .choice-editor .panel-heading { margin-bottom: 12px; } }

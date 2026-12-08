@@ -103,13 +103,13 @@ export default function SpinWheel() {
 
   return <div className="spin-page">
     <section className="intro"><span className="eyebrow">LET A LITTLE CHANCE DECIDE</span><h1>Spin the Wheel<span aria-hidden="true">.</span></h1><p>Pick a name or choice at random. Add one entry per line, then spin the wheel.</p><div className="privacy-badge"><span aria-hidden="true">&#10003;</span> Free. No account. Your list stays in your browser.</div></section>
-    <div className="spin-layout"><section className="panel wheel-panel" aria-label="Random choice wheel">
+    <div className="spin-layout"><ChoiceEditor text={text} choices={choices} spinning={spinning} onChange={changeList} onCopy={copyList} /><section className="panel wheel-panel" aria-label="Random choice wheel">
       <div className="wheel-toolbar"><span>{choices.length} choices</span><label><input type="checkbox" checked={soundOn} onChange={event => { setSoundOn(event.target.checked); soundEnabled.current = event.target.checked }} />Sound {soundOn ? 'on' : 'off'}</label></div>
       <Wheel choices={visibleChoices} rotation={rotation} spinning={spinning} disabled={!canSpin} onSpin={spin} />
-      <button ref={spinControl} className="primary spin-button" disabled={spinning || !canSpin} onClick={spin}>{spinning ? 'SPINNING…' : 'SPIN'} <span aria-hidden="true">&#8635;</span></button>
+      <button id="wheel-spin" ref={spinControl} className="primary spin-button" disabled={spinning || !canSpin} onClick={spin}>{spinning ? 'SPINNING…' : 'SPIN'} <span aria-hidden="true">&#8635;</span></button>
       <p className="wheel-tip">Tap the wheel or use the button. Space and Enter work too.</p>
       <p className="wheel-last-result" aria-live="polite">{lastWinner ? <>Selected: <strong>{lastWinner}</strong></> : spinning ? 'A few turns, one decision…' : 'Ready when you are.'}</p>
-    </section><ChoiceEditor text={text} choices={choices} spinning={spinning} onChange={changeList} onCopy={copyList} /></div>
+    </section></div>
     <div className="wheel-notices"><p role="status">{notice}</p>{storageError && <p className="error" role="alert">{storageError}</p>}{copyFallback && <label>Copy your list<textarea readOnly value={choices.map(choice => choice.label).join('\n')} onFocus={event => event.target.select()} /></label>}</div>
     {winner && <WinnerResult winner={winner} onAgain={spin} onRemove={removeWinner} onClose={closeWinner} canSpin={canSpin} />}
   </div>

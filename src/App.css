@@ -113,3 +113,19 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .privacy-badge { max-width: 100%; line-height: 1.6; }
 @media (max-width: 760px) { .tool-directory { grid-template-columns: 1fr; max-width: 520px; } }
 @media (max-width: 480px) { footer { align-items: flex-start; flex-direction: column; gap: 4px; } .privacy-badge { font-size: 12px; } }
+
+/* Keep small screens focused on the task while retaining every tool link. */
+@media (max-width: 600px) {
+  .site-header { padding: 10px 0 6px; }
+  .tool-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .tool-nav a { justify-content: center; padding: 6px 3px; min-height: 44px; }
+  .date-page .intro, .spin-page .intro { padding: 14px 0; }
+  .date-page .eyebrow, .spin-page .eyebrow { display: none; }
+  .date-page .intro h1, .spin-page .intro h1 { margin: 8px 0; font-size: 36px; }
+  .date-page .privacy-badge, .spin-page .privacy-badge { margin-top: 10px; }
+}
+footer nav { flex-wrap: wrap; }
+.privacy-page ul, .tool-guide ul, .tool-guide ol { color: #596d60; font-size: 14px; line-height: 1.8; padding-left: 24px; }
+.privacy-page li, .tool-guide li { margin: 8px 0; }
+.policy-date { margin-bottom: 18px; }
+.privacy-page a { overflow-wrap: anywhere; }

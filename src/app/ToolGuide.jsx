@@ -4,9 +4,12 @@ export default function ToolGuide({ path }) {
   if (path === '/date-calculator/') return <section className="tool-guide" aria-labelledby="date-guide-title">
     <h2 id="date-guide-title">Date math, without counting calendar squares</h2>
     <p>Use this free online date calculator to add days to a date, subtract days from a date, or count days between dates. Choose weeks, months, or years when that fits your plans. Results update as you change the inputs, and everything is calculated in your browser.</p>
+    <h2>Try these date calculations</h2>
+    <ul><li><strong>A two-week plan:</strong> June 1, 2026 plus 14 days is June 15, 2026. The quick-day buttons use your chosen starting date and operation.</li><li><strong>A range:</strong> June 1 to June 7, 2026 is 6 days. Include the end date to count all 7 calendar dates.</li><li><strong>A weekday deadline:</strong> Friday, June 5, 2026 plus 1 business day is Monday, June 8. The starting Friday is not counted, and holidays are not checked.</li><li><strong>A month-end shift:</strong> January 31, 2026 plus 1 month is February 28, 2026. Adding 30 days instead gives March 2.</li></ul>
     <h2>Date calculator FAQ</h2>
     <h3>What date is 90 days from today?</h3>
     <p>In Add / Subtract, keep the starting date set to today, enter 90, choose Days and Add. Change the amount to find any number of days from today. Today comes from your device's local calendar date; choose Subtract to look back instead.</p>
+    <h3>How do leap years work?</h3><p>Leap years have February 29. February 28, 2028 plus one day is February 29; the same calculation in 2026 gives March 1. Adding one year to February 29, 2028 gives February 28, 2029 because the target year has no February 29.</p>
     <h3>What happens at the end of a month?</h3>
     <p>Month and year calculations keep the day number when possible. If it does not exist in the target month, the calculator uses that month's last day: January 31 plus one month becomes February 28, or February 29 in a leap year.</p>
     <h3>How are days between dates counted?</h3>
@@ -47,7 +50,12 @@ export default function ToolGuide({ path }) {
     <h2 id="wheel-guide-title">A random wheel spinner for everyday choices</h2>
     <p>Spin the wheel when a few good options need a tie-breaker. Add one choice per line and spin to use it as a random choice picker for what to eat, what to do, or which game to play.</p>
     <p>Use it as a random name picker for a group, a classroom wheel for activities or turns, or a giveaway winner picker for a drawing. Every entry has an equal chance. Your list stays in your browser, with no account required.</p>
+    <h2>Three steps, one decision</h2><ol><li>Replace the sample choices with your own list, one entry per line.</li><li>Press Spin. Keep the result, spin again, or remove that winning entry before the next turn.</li><li>Copy your list if you need a backup or want to use it on another device.</li></ol>
+    <h3>A few lists worth trying</h3><p>For dinner, enter Pasta, Tacos, and Soup. For classroom turns, enter each participant once and remove winners as you go. For a game night, enter the games everyone is happy to play. The wheel settles a choice; it cannot settle whether soup counts as dinner.</p>
     <h2>Spin the Wheel FAQ</h2>
+    <h3>How is the winner selected?</h3><p>The tool uses your browser's cryptographic random-number generator to select an entry, then animates the wheel to it. Each nonblank line has an equal chance. Animation and sound do not change those chances.</p>
+    <h3>What do duplicates change?</h3><p>With Alex, Alex, and Sam on three lines, Alex has two chances out of three and Sam has one. Use Remove duplicates if you want each distinct name to appear once; it treats upper- and lowercase versions as duplicates.</p>
+    <h3>Where is my list saved?</h3><p>Your choices are saved in localStorage in this browser on this device. There is no account or server backup. Clearing site data removes the list, and blocked storage can prevent saving. Use Copy List to keep a separate copy.</p>
     <h3>How do I draw several winners without replacement?</h3>
     <p>After each spin, choose Remove winner to take that entry off the wheel before spinning again. For each person to win only once, enter each name once. If a name appears on multiple lines, removing one winning entry leaves the others in the list.</p>
     <h3>How many choices can I add?</h3>

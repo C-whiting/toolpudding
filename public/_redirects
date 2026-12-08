@@ -1,2 +1,13 @@
-# Known tools have their own static index documents. Serve the branded 404 for unknown paths.
+# Force redirects even when an index document exists on Netlify.
+/index.html / 301!
+/image-resizer/index.html /image-resizer/ 301!
+/name-generator/index.html /name-generator/ 301!
+/spin-the-wheel/index.html /spin-the-wheel/ 301!
+/date-calculator/index.html /date-calculator/ 301!
+/privacy/index.html /privacy/ 301!
+/about/index.html /about/ 301!
+/contact/index.html /contact/ 301!
+/terms/index.html /terms/ 301!
+
+# Existing static route documents take precedence over this fallback.
 /* /404.html 404

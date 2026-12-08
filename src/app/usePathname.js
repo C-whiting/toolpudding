@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { normalizePathname } from './metadata'
 
 function subscribe(callback) {
   window.addEventListener('popstate', callback)
@@ -6,5 +7,5 @@ function subscribe(callback) {
 }
 
 export function usePathname(initialPath = '/') {
-  return useSyncExternalStore(subscribe, () => window.location.pathname.replace(/\/+$/, '') + '/', () => initialPath)
+  return useSyncExternalStore(subscribe, () => normalizePathname(window.location.pathname), () => initialPath)
 }
